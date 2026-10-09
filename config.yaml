@@ -30,7 +30,7 @@ model:
   n_heads: 4             # multi-head attention heads
   dim_feedforward: 256   # feed-forward hidden dimension
   dropout: 0.1
-  n_classes: 3           # BRCA / LUAD / COAD
+  n_classes: 2           # 2 = normal / tumor (binary; multi-class abandoned after batch-leakage finding)
 
 training:
   epochs: 100

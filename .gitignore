@@ -31,3 +31,7 @@ results/legacy_random_split/
 
 # Personal planning spreadsheet (keep local, never commit/upload)
 项目2.xlsx
+
+# Dev-tooling & internal working notes (local only, not part of the deliverable)
+CLAUDE.md
+项目进度报告.md

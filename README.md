@@ -59,13 +59,12 @@ Interpretation             (SHAP + [CLS] attention → consensus genes → GO/KE
 ## 📁 Project Structure
 
 ```
-gene-transformer-disease-prediction/
+GeneTransformer/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
 ├── config.yaml                     # all hyperparameters + paths + seed
 ├── .gitignore
-├── CLAUDE.md
 ├── data/
 │   ├── raw/                        # raw GEO/TCGA downloads
 │   └── processed/                  # normalized sample × gene matrices + labels

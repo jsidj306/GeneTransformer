@@ -8,7 +8,7 @@
 
 ## 为什么是"肿瘤 vs 正常"，而不是"哪种癌"
 
-承接[上一篇](https://github.com/jsidj306/GeneTransformer)的批次泄漏复盘：三个公开数据集每个只含一种癌，导致「平台」和「癌种」1:1 混叠，多分类在 LODO 下 macro-F1 = 0.0。
+承接[上一篇](01-batch-leakage-retrospective.md)的批次泄漏复盘：三个公开数据集每个只含一种癌，导致「平台」和「癌种」1:1 混叠，多分类在 LODO 下 macro-F1 = 0.0。
 
 但「肿瘤 vs 正常」是另一种信号——它在**每个**平台都存在，且不依赖样本属于哪种具体癌。于是我把任务重新定义为：留一数据集（LODO）下的肿瘤/正常二分类。这是诚实且困难的泛化基准。
 
@@ -73,6 +73,6 @@ Transformer 在 PR-AUC 上与 SVM 持平、在 AUC 上超过 RF，同时保持�
 
 - 跨平台生物数据，**主指标选阈值无关的 PR-AUC/AUC**，别被 accuracy 骗。
 - 「表达值缩放 embedding」是个简单有效的「基因做 token」方案。
-- 端到端可微的模型，才能做下一步的归因解释（见[第三篇](https://github.com/jsidj306/GeneTransformer)）。
+- 端到端可微的模型，才能做下一步的归因解释（见[第三篇](03-shap-attention-enrichment.md)）。
 
 代码、checkpoint、复现步骤都在 [GeneTransformer](https://github.com/jsidj306/GeneTransformer)。
