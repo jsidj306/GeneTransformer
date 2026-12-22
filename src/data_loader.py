@@ -1,7 +1,7 @@
 """
-data_loader.py -- download & parse GEO/TCGA expression matrices
+data_loader.py -- download & parse GEO expression matrices
 
-此模块负责从GEO或TCGA数据源下载和解析基因表达数据。
+此模块负责从 GEO 下载和解析基因表达数据。TCGA 不用于本项目（三个公开平台均为 GEO）。
 """
 import pandas as pd
 import numpy as np
@@ -47,21 +47,6 @@ def probe_to_gene(expr, probe2gene_map=None):
     expr = expr.groupby('gene').mean()  # 同名基因取均值
     return expr
 
-def load_tcga(manifest_file):
-    """
-    加载TCGA数据集（备选方案）
-
-    Args:
-        manifest_file: TCGA manifest文件路径
-
-    Returns:
-        expr: 表达矩阵
-        meta: 样本元数据
-    """
-    # TODO: 实现TCGA数据加载逻辑
-    raise NotImplementedError("TCGA数据加载待实现")
-
 if __name__ == "__main__":
-    # 测试代码
-    print("data_loader模块加载成功")
-    print("注意：实际使用时需要提供有效的GEO数据集ID")
+    # 快速自检：确认模块可导入
+    print("data_loader imported OK; pass a GEO accession to load_geo() to download a dataset.")

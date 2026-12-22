@@ -85,12 +85,44 @@ GeneTransformer/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_baseline.ipynb
 │   └── 03_interpretability.ipynb
+├── blog/                           # short technical write-ups (batch leakage / Transformer / SHAP)
 ├── results/
-│   ├── figures/                    # loss/AUC, confusion matrix, SHAP, attention heatmaps
-│   └── checkpoints/                # best_model.pt
-├── report/                         # technical report (English + 中文, Markdown)
+│   ├── figures/                    # ROC/PR, confusion matrix, SHAP, attention heatmaps
+│   └── checkpoints/                # best_model.pt (gitignored)
+├── report/
+│   ├── technical_report.md         # main technical report (Markdown)
+│   ├── technical_report_zh.md      # 中文报告
+│   └── technical_report*.pdf       # PDF exports
 └── tests/                          # unit tests (pytest)
 ```
+
+Full reports and the three clearest figures are linked in the
+[Key Results](#key-results) and [Interpretability](#interpretability) sections.
+
+---
+
+## 📊 Key Results
+
+The delivered model is a **binary tumor/normal classifier**, trained and evaluated
+**leave-one-dataset-out (LODO)** across three independent platforms (lung GSE31210,
+colorectal GSE39582, breast GSE45827). **PR-AUC / ROC-AUC are the primary,
+threshold-free metrics** (class imbalance ≈ 18:1).
+
+| Model (LODO) | PR-AUC (mean ± std) | ROC-AUC (mean ± std) |
+|---|---|---|
+| Random Forest | 0.9961 ± 0.0025 | 0.9486 ± 0.0250 |
+| SVM (RBF) | 0.9986 ± 0.0012 | 0.9776 ± 0.0154 |
+| **Gene Transformer** | **0.9963 ± 0.0029** | **0.9637 ± 0.0192** |
+
+The Transformer reaches PR-AUC parity with SVM and beats Random Forest on ROC-AUC, while
+staying end-to-end differentiable — the property that makes the interpretation below
+possible. A fixed 0.5 threshold does not transfer across platforms (domain shift), so hard
+labels use **quantile-aligned thresholds** per fold; with cost-sensitive training this lifts
+normal-class recall to **66.2%** on the held-out platform without touching PR-AUC.
+`class_weight` alone does *not* fix the cross-platform score shift — see the
+[technical report](report/technical_report.md) · [中文报告](report/technical_report_zh.md).
+
+![ROC / PR curves under LODO](results/figures/tumor_normal_roc_pr.png)
 
 ---
 
@@ -102,19 +134,21 @@ GeneTransformer/
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
-pip install pandas numpy scikit-learn matplotlib seaborn
-pip install GEOparse scanpy pydeseq2 shap captum pyyaml
-pip install torch                  # add --index-url for CUDA if you have a GPU
+pip install -r requirements.txt    # pinned versions (torch is CPU by default)
+# GPU users: reinstall torch with your CUDA index first (https://pytorch.org/get-started/locally/)
 ```
 
 ### 2. Download data
 
 ```bash
 # Three tumor/normal platforms: GSE31210 (lung), GSE39582 (colorectal), GSE45827 (breast)
-python -c "import GEOparse; GEOparse.get_GEO(geo='GSE45827', destdir='data/raw')"
+for GSE in GSE31210 GSE39582 GSE45827; do
+  python -c "import GEOparse; GEOparse.get_GEO(geo='$GSE', destdir='data/raw')"
+done
 ```
 
-See `src/data_loader.py` for the full accession list and parsing.
+`src/data_loader.py::load_geo()` wraps the same `GEOparse` call for a single accession;
+the full accession list lives there.
 
 ### 3. Preprocess (normalize + feature selection)
 
@@ -146,27 +180,6 @@ python -m src.evaluate              # confusion matrix, macro-F1, ROC-AUC
 python -m src.explain_tn            # SHAP summary + [CLS] attention heatmaps (binary)
 python -m src.enrichment            # GO/KEGG/Reactome enrichment of consensus genes
 ```
-
----
-
-## 📊 Results
-
-The delivered model is a **binary tumor/normal classifier**, trained and evaluated
-**leave-one-dataset-out (LODO)** across three independent platforms (lung GSE31210,
-colorectal GSE39582, breast GSE45827). **PR-AUC / ROC-AUC are the primary,
-threshold-free metrics** (class imbalance ≈ 18:1).
-
-| Model (LODO) | PR-AUC (mean ± std) | ROC-AUC (mean ± std) |
-|---|---|---|
-| Random Forest | 0.9961 ± 0.0025 | 0.9486 ± 0.0250 |
-| SVM (RBF) | 0.9986 ± 0.0012 | 0.9776 ± 0.0154 |
-| **Gene Transformer** | **0.9963 ± 0.0029** | **0.9637 ± 0.0192** |
-
-The Transformer reaches PR-AUC parity with SVM and exceeds the RF on ROC-AUC, while
-staying end-to-end differentiable — the property that makes the interpretation below
-possible. Hard labels use **quantile-aligned thresholds** per fold (see the
-[technical report](report/technical_report.md) · [中文报告](report/technical_report_zh.md));
-`class_weight` does *not* fix the cross-platform score shift.
 
 ---
 
