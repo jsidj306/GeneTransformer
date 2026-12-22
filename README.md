@@ -222,6 +222,13 @@ are trending but do not survive multiple-testing correction.
 - SHAP — https://github.com/shap/shap
 - Captum — https://captum.ai/
 
+## 🔗 Related projects
+
+- [`LUAD-MultiCohort-Audit`](https://github.com/jsidj306/LUAD-MultiCohort-Audit) — the statistics-first
+  companion that re-benchmarks this model inside a leakage-free multi-cohort audit (TCGA-LUAD & GSE40419).
+- [`Leakage-Safe-Biomed-ML`](https://github.com/jsidj306/Leakage-Safe-Biomed-ML) — the leakage-safe
+  baseline/evaluation harness this model is compared against.
+
 ## 📄 License
 
 MIT — see [LICENSE](LICENSE).
