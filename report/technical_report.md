@@ -140,9 +140,11 @@ any threshold learned on the training fold misclassifies most held-out normals.
 ![Score shift: test normal scores drift toward tumor across platforms](../results/figures/tumor_normal_score_shift.png)
 
 Quantile alignment fixes this: normal recall rises from ≈ 0 under a fixed threshold to
-0.54 (RF) / 0.59 (SVM). Crucially, `class_weight` (even 18:1) ≈ balanced does **not**
-fix it — the shift is a score-scale offset induced by cross-platform technical variation,
-not a class-prior problem.
+0.54 (RF) / 0.59 (SVM) / **0.66 (Transformer)**. With cost-sensitive training (the normal
+class up-weighted 18:1) plus quantile alignment, the Transformer reaches **66.2 %** normal
+recall on the held-out platform while keeping PR-AUC above 0.99. Crucially, `class_weight`
+alone does **not** fix it — the shift is a score-scale offset induced by cross-platform
+technical variation, not a class-prior problem.
 
 ---
 
