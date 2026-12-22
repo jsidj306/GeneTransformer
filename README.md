@@ -120,7 +120,8 @@ possible. A fixed 0.5 threshold does not transfer across platforms (domain shift
 labels use **quantile-aligned thresholds** per fold; with cost-sensitive training this lifts
 normal-class recall to **66.2%** on the held-out platform without touching PR-AUC.
 `class_weight` alone does *not* fix the cross-platform score shift — see the
-[technical report](report/technical_report.md) · [中文报告](report/technical_report_zh.md).
+[technical report](report/technical_report.md) ([PDF](report/technical_report.pdf)) ·
+[中文报告](report/technical_report_zh.md) ([PDF](report/technical_report_zh.pdf)).
 
 ![ROC / PR curves under LODO](results/figures/tumor_normal_roc_pr.png)
 
@@ -209,7 +210,8 @@ are trending but do not survive multiple-testing correction.
 > Run it yourself: `python -m src.enrichment` (top-100 consensus genes → Enrichr),
 > `python -m src.explain_tn` (SHAP + attention across the three folds). Full
 > write-up, consensus list, and the three clearest figures: see the
-> [technical report](report/technical_report.md) · [中文报告](report/technical_report_zh.md).
+> [technical report](report/technical_report.md) ([PDF](report/technical_report.pdf)) ·
+> [中文报告](report/technical_report_zh.md) ([PDF](report/technical_report_zh.pdf)).
 
 ---
 
